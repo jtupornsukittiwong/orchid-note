@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมุดกล้วยไม้</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f6f8f5;--ink:#1d2b22;--orchid:#86246f;--line:#b9c8bb;--head:#e3ece2}
+@media(prefers-color-scheme:dark){:root{--bg:#142019;--ink:#e6eee6;--orchid:#ee9bd8;--line:#3c5143;--head:#1f3026}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Sarabun,sans-serif}
+header,main,footer{max-width:760px;margin:auto;padding:16px}
+h1,h2{font-family:Mitr,sans-serif;color:var(--orchid);line-height:1.3}
+h1{font-size:2.4rem;margin:24px 0 0}
+h2{margin-top:40px;border-bottom:2px solid var(--line)}
+a{color:var(--orchid);margin-right:14px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--head)}
+input{font:inherit;width:7em;padding:4px}
+</style>
+</head>
+<body>
+<header>
+<h1>สมุดกล้วยไม้</h1>
+<p>ความรู้ การวางแผน และบันทึกการปลูก</p>
+<nav><a href="#know">ความรู้</a><a href="#care">ตารางดูแล</a><a href="#plan">วางแผน</a><a href="#log">บันทึก</a></nav>
+</header>
+<main>
+<h2 id="know">รู้จักสกุลยอดนิยม</h2>
+<div class="scroll"><table>
+<tr><th>สกุล</th><th>แสง</th><th>น้ำ</th><th>วัสดุปลูก</th></tr>
+<tr><td>หวาย</td><td>แดดพรางประมาณ 50%</td><td>เช้าวันละครั้ง ลดเมื่อฝนตก</td><td>กาบมะพร้าว ถ่าน</td></tr>
+<tr><td>แวนด้า</td><td>แสงมาก พรางเล็กน้อย</td><td>ทุกวัน หน้าร้อนอาจ 2 ครั้ง</td><td>แขวนรากโปร่ง</td></tr>
+<tr><td>ฟาแลนนอปซิส</td><td>แสงรำไร</td><td>เมื่อวัสดุเริ่มแห้ง</td><td>สแฟกนัมมอส เปลือกไม้</td></tr>
+<tr><td>แคทลียา</td><td>แดดพรางประมาณ 50%</td><td>ให้วัสดุแห้งก่อนรดใหม่</td><td>ถ่าน เปลือกไม้</td></tr>
+</table></div>
+<details><summary>ปัญหาที่พบบ่อย</summary>
+<p><b>รากเน่า:</b> มักเกิดจากแฉะเกินไป ตัดส่วนเสียด้วยกรรไกรสะอาด และเปลี่ยนวัสดุให้โปร่ง<br>
+<b>ใบเหลือง:</b> ตรวจแสง น้ำ และราก ใบแก่ล่างสุดเหลืองได้ตามธรรมชาติ<br>
+<b>เพลี้ย ไรแดง:</b> แยกต้นที่พบ เช็ดออก หากใช้สารเคมีให้ทำตามฉลากและสวมอุปกรณ์ป้องกัน</p></details>
+
+<h2 id="care">ตารางดูแล (แนวทางทั่วไป)</h2>
+<div class="scroll"><table>
+<tr><th>ความถี่</th><th>งาน</th></tr>
+<tr><td>ทุกวัน</td><td>ดูความชื้น รดน้ำตอนเช้าตามความต้องการ</td></tr>
+<tr><td>ทุกสัปดาห์</td><td>ใส่ปุ๋ยเจือจาง ตรวจใบและรากหาโรคแมลง</td></tr>
+<tr><td>ทุกเดือน</td><td>ทำความสะอาดพื้นที่ จดการเติบโต</td></tr>
+<tr><td>ทุก 1–2 ปี</td><td>เปลี่ยนวัสดุปลูกหรือกระถาง</td></tr>
+</table></div>
+
+<h2 id="plan">คำนวณงบเริ่มต้น</h2>
+<p><label>จำนวนต้น <input id="n" type="number" min="0" value="10"></label></p>
+<p><label>ราคาต้นละ (บาท) <input id="p" type="number" min="0" value="80"></label></p>
+<p><label>กระถางและวัสดุต่อต้น <input id="m" type="number" min="0" value="30"></label></p>
+<p><label>ค่าโรงเรือนและอุปกรณ์ <input id="f" type="number" min="0" value="1500"></label></p>
+<p><b>รวมประมาณ <output id="sum"></output> บาท</b></p>
+
+<h2 id="log">ทะเบียนต้นไม้</h2>
+<div class="scroll"><table id="plants"></table></div>
+<h2>บันทึกการดูแล</h2>
+<div class="scroll"><table id="logs"></table></div>
+</main>
+<footer>ข้อมูลการดูแลเป็นแนวทางเบื้องต้น ควรปรับตามพันธุ์และสภาพพื้นที่</footer>
+<script src="data.js"></script>
+<script>
+function table(id,heads,keys,rows){
+  const t=document.getElementById(id);
+  const add=(cells,tag)=>{const tr=t.insertRow();cells.forEach(c=>{const e=document.createElement(tag);e.textContent=c??"";tr.append(e)})};
+  add(heads,"th");rows.forEach(r=>add(keys.map(k=>r[k]),"td"));
+}
+table("plants",["รหัส","ชื่อ","วันปลูก","ตำแหน่ง","หมายเหตุ"],["id","name","planted","place","note"],PLANTS);
+table("logs",["วันที่","รหัส","งาน","รายละเอียด"],["date","id","task","detail"],[...LOGS].sort((a,b)=>b.date.localeCompare(a.date)));
+const v=i=>+document.getElementById(i).value||0;
+const calc=()=>document.getElementById("sum").value=(v("n")*(v("p")+v("m"))+v("f")).toLocaleString("th-TH");
+document.addEventListener("input",calc);calc();
+</script>
+</body>
+</html>
